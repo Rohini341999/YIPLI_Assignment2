@@ -38,17 +38,23 @@ CREATE TABLE phoneBook (
 
 ## Run it
 
+1. Create the `Contacts` database and the `phoneBook` table (SQL in
+   `tables_info.txt`).
+2. Configure and start the API:
+
 ```bash
 cd backend
 npm install
-# configure MySQL in mySqlConnection.js
-npm start          # http://localhost:3001
+cp .env.example .env    # set DB_HOST, DB_NAME, DB_USER, DB_PASSWORD
+npm start               # http://localhost:3001
 ```
 
 ## Security notes
 
-- `backend/connectionsConfig.json` and `tables_info.txt` contain a real MySQL password.
-  Rotate it and use environment variables.
+- Earlier commits stored a real MySQL password in `backend/connectionsConfig.json` and
+  `tables_info.txt`. **Rotate that password** if you cloned the old history; the files
+  are clean now but git history still has it.
+- Credentials now come from `backend/.env`, which is ignored by git.
 - Add input validation and unique constraints for phone numbers.
 
 ## Repository contents
@@ -57,9 +63,9 @@ npm start          # http://localhost:3001
 backend/
 ├── index.js
 ├── mySqlConnection.js
-├── connectionsConfig.json
+├── .env.example       # copy to .env
 └── package.json
-tables_info.txt
+tables_info.txt        # schema notes
 ```
 
 ## Author

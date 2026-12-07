@@ -15,8 +15,10 @@ app.post("/phone", (req, res, next) => {
   controllerMethod(data);
 });
 
-app.listen(3001, () => {
-  console.log(`Example app listening at 3001`);
+const port = process.env.PORT || 3001;
+
+app.listen(port, () => {
+  console.log(`Example app listening at ${port}`);
 });
 
 const controllerMethod = (req, res, next) => {

@@ -1,58 +1,29 @@
+require("dotenv").config();
+
 module.exports = function () {
+  const mysql = require("mysql2");
 
-    let mysql = require('mysql2')
-    let connCreds = require('./connectionsConfig.json');
-    //Establish Connection to the DB
-    let connection = mysql.createConnection({
-        host: connCreds["host"],
-        user: connCreds['user'],
-        password: connCreds['password'],
-        database: connCreds['database'],
-        port: 3306
-    });
+  if (!process.env.DB_PASSWORD) {
+    throw new Error(
+      "DB_PASSWORD is not set. Copy backend/.env.example to backend/.env and fill it in."
+    );
+  }
 
-    //Instantiate the connection
-    connection.connect(function (err) {
-        if (err) {
-            console.log(`connectionRequest Failed ${err}`)
-        } else {
-            console.log('DB connectionRequest Successful ')
-        }
-    });
+  const connection = mysql.createConnection({
+    host: process.env.DB_HOST || "127.0.0.1",
+    port: Number(process.env.DB_PORT) || 3306,
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME || "Contacts",
+  });
 
-    //return connection object
-    return connection
-}
+  connection.connect(function (err) {
+    if (err) {
+      console.log(`connectionRequest Failed ${err}`);
+    } else {
+      console.log("DB connectionRequest Successful");
+    }
+  });
 
-
-
-
-// var connection = mysql2.createConnection({
-//   host: "localhost:3306",
-//   database: "Contacts",
-//   user: "root",
-//   password: "Roha@341999",
-// });
-
-// connection.connect(function (err) {
-//     if (err) {
-//         console.log(`connectionRequest Failed ${err.stack}`)
-//     } else {
-//         console.log(`DB connectionRequest Successful ${connection.threadId}`)
-//     }
-// });
-
-
-
-// function searchPhoneNo(data) {
-//     connection.query(
-//       "SELECT * FROM phoneBook WHERE phoneNo = " + mysql2.escape(data),
-//       function (err, result, fields) {
-//         if (err) {
-//           throw err;
-//         }
-//         console.log(result);
-//         return result;
-//       }
-//     );
-//   }
+  return connection;
+};

@@ -1,4 +1,4 @@
-mysql password - Roha@341999
+# MySQL password is configured through backend/.env (DB_PASSWORD)
 
 CREATE DATABASE Contacts;
 use Contacts
